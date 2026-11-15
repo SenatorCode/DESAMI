@@ -89,6 +89,7 @@ export function StudyModuleView({ sessionId, module, onModuleComplete }: StudyMo
 
       {phase === 'reading' ? (
         <StudyChunkView
+          key={`${module.id}-${module.chunks[chunkIndex].id}`}
           sessionId={sessionId}
           moduleId={module.id}
           chunk={module.chunks[chunkIndex]}

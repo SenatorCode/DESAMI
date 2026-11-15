@@ -7,6 +7,7 @@ import { useStudyData } from './hooks/useStudyData'
 import { StudyModuleView } from './components/StudyModuleView'
 import { describeStudyLoadError } from './loadError'
 import { useStudyRuntimeStore } from '@/store/study'
+import { useQueryClient } from '@tanstack/react-query'
 
 function formatCountdown(ms: number) {
   const total = Math.max(0, Math.ceil(ms / 1000))
@@ -29,7 +30,9 @@ function useNow(active: boolean) {
 export function StudyPage() {
   const { sessionId } = useParams<{ sessionId: string }>()
   const { data, isLoading, isError, error, refetch } = useStudyData(sessionId!)
+  const queryClient = useQueryClient()
   const [moduleIndex, setModuleIndex] = useState(0)
+  const [completedIds, setCompletedIds] = useState<Set<number>>(new Set())
   const hearts = useStudyRuntimeStore((s) => s.hearts)
   const maxHearts = useStudyRuntimeStore((s) => s.maxHearts)
   const nextHeartAt = useStudyRuntimeStore((s) => s.nextHeartAt)
@@ -56,6 +59,19 @@ export function StudyPage() {
   const currentModule = data.modules[moduleIndex]
   const isLastModule = moduleIndex === data.modules.length - 1
   const outOfHearts = hearts <= 0
+  const totalModules = data.modules.length
+  const isModuleDone = (m: { id: number; status?: string }) => completedIds.has(m.id) || m.status === 'completed'
+  const completedCount = data.modules.filter(isModuleDone).length
+  const progressPercent = totalModules > 0 ? Math.round((completedCount / totalModules) * 100) : 0
+
+  const handleModuleComplete = (moduleId: number) => {
+    setCompletedIds((prev) => new Set(prev).add(moduleId))
+    // Refresh anything that shows progress so it isn't stale (default staleTime is 30s).
+    queryClient.invalidateQueries({ queryKey: ['study-data', sessionId] })
+    queryClient.invalidateQueries({ queryKey: ['sessions'] })
+    queryClient.invalidateQueries({ queryKey: ['user-profile'] })
+    if (!isLastModule) setModuleIndex((i) => i + 1)
+  }
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
@@ -78,6 +94,30 @@ export function StudyPage() {
         </div>
       </div>
 
+        <div className="mb-8">
+        <div className="mb-1.5 flex items-center justify-between text-xs text-muted-foreground">
+          <span>Session progress</span>
+          <span>
+            {completedCount}/{totalModules} modules · {progressPercent}%
+          </span>
+        </div>
+        <div
+          role="progressbar"
+          aria-label="Session progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progressPercent}
+          className="flex items-center gap-1"
+        >
+          {data.modules.map((m) => (
+            <div
+              key={m.id}
+              className={`h-2 flex-1 rounded-full transition-colors ${isModuleDone(m) ? 'bg-success' : 'bg-muted'}`}
+            />
+          ))}
+        </div>
+      </div>
+
       {outOfHearts ? (
         <div className="rounded-2xl border border-clutch/40 bg-clutch/10 p-8 text-center">
           <p className="font-semibold text-clutch">Out of hearts</p>
@@ -93,9 +133,7 @@ export function StudyPage() {
           key={currentModule.id}
           sessionId={sessionId!}
           module={currentModule}
-          onModuleComplete={() => {
-            if (!isLastModule) setModuleIndex((i) => i + 1)
-          }}
+          onModuleComplete={() => handleModuleComplete(currentModule.id)}
         />
       )}
     </main>

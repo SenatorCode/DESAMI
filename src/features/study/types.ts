@@ -46,6 +46,12 @@ export interface StudyModule {
   title: string
   chunks: StudyChunk[]
   quiz?: StudyQuizQuestion[]
+  /**
+   * In the StudyModules table (v2.8) but NOT yet returned by Endpoint 7. If the
+   * backend adds it, completed modules persist across visits; until then the
+   * progress bar relies on modules completed in the current visit.
+   */
+  status?: 'not completed' | 'in_progress' | 'completed'
 }
 export interface StudyData {
   session_id: string
