@@ -12,14 +12,15 @@ import {
   ClipboardCheck,
   Zap,
   Network,
+  CheckCircle2,
 } from 'lucide-react'
 import { PageError, PageLoader } from '@/components/common/PageState'
 import { describeStudyLoadError } from '@/features/study/loadError'
 import { useStudyData } from '@/features/study/hooks/useStudyData'
+import { isModuleCompleted } from '@/features/study/moduleStatus'
 import {
   placeholderAiSummary,
   placeholderModuleDescription,
-  placeholderMasteryPercent,
   placeholderFileMeta,
 } from '@/lib/placeholderContent'
 
@@ -49,6 +50,7 @@ export function SessionHubPage() {
 
   // ⚠️ placeholder — no file-metadata endpoint exists for a session
   const fileMeta = placeholderFileMeta()
+  const completedModules = study.modules.filter(isModuleCompleted).length
 
   return (
         <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
@@ -107,9 +109,6 @@ export function SessionHubPage() {
             action="Launch Study Mode"
             onAction={() => navigate(`/study/${sessionId}`)}
           />
-          {/* Honest state: Quiz and Clutch aren't built yet, so these are
-              visually present per the mockup but genuinely disabled — not
-              faked as functional. */}
           <ModeCard
             icon={<ClipboardCheck size={28} />}
             title="Quiz"
@@ -123,8 +122,8 @@ export function SessionHubPage() {
             title="Clutch"
             subtitle="Quick last-minute review"
             description="High-yield summaries and flashcards for the hours before your exam."
-            action="Coming soon"
-            disabled
+            action="Launch Clutch Mode"
+            onAction={() => navigate(`/clutch/${sessionId}`)}
           />
         </div>
 
@@ -134,7 +133,9 @@ export function SessionHubPage() {
               <Network size={16} className="text-primary" />
               <h2 className="text-lg font-semibold">Extracted Learning Pathway</h2>
             </div>
-            <span className="text-sm text-muted-foreground">{study.modules.length} modules</span>
+            <span className="text-sm text-muted-foreground">
+              {completedModules}/{study.modules.length} modules completed
+            </span>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -146,10 +147,16 @@ export function SessionHubPage() {
                 <h3 className="mt-1 font-semibold">{module.title}</h3>
                 {/* ⚠️ placeholder — StudyModules schema only has `title`, no description */}
                 <p className="mt-1 text-sm text-muted-foreground">{placeholderModuleDescription()}</p>
-                {/* ⚠️ placeholder — no mastery-percent concept exists in the schema */}
-                <p className="mt-3 text-xs font-medium text-muted-foreground">
-                  {placeholderMasteryPercent(module.id)}% mastered
-                </p>
+                {/* v2.8 module_status — replaces the old placeholder "% mastered" */}
+                {isModuleCompleted(module) ? (
+                  <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-success">
+                    <CheckCircle2 size={14} /> Completed
+                  </p>
+                ) : (
+                  <p className="mt-3 text-xs font-medium text-muted-foreground">
+                    {module.module_status === 'in_progress' ? 'In progress' : 'Not started'}
+                  </p>
+                )}
               </div>
             ))}
           </div>

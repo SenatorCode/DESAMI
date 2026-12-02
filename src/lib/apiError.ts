@@ -35,6 +35,9 @@ export const ErrorCode = {
   QUIZ_DAILY_LIMIT_REACHED: 'QUIZ_DAILY_LIMIT_REACHED',
   INVALID_QUIZ_DATA: 'INVALID_QUIZ_DATA',
   QUIZ_NOT_COMPLETED: 'QUIZ_NOT_COMPLETED',
+
+  // Clutch
+  CLUTCH_GENERATION_FAILED: 'CLUTCH_GENERATION_FAILED',
 } as const
 
 export class MalformedResponseError extends Error {

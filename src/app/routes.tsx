@@ -22,6 +22,7 @@ const SessionHubPage = lazy(() =>
 const VerifyOtpPage = lazy(() => import('@/features/auth/VerifyOtpPage').then((m) => ({ default: m.VerifyOtpPage })))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })))
 const QuizPage = lazy(() => import('@/features/quiz/QuizPage').then((m) => ({ default: m.QuizPage })))
+const ClutchPage = lazy(() => import('@/features/clutch/ClutchPage').then((m) => ({ default: m.ClutchPage })))
 
 export function AppRoutes() {
   return (
@@ -45,6 +46,7 @@ export function AppRoutes() {
             <Route path="/session/:sessionId" element={<SessionHubPage />} />
           </Route>
           <Route path="/quiz/:sessionId" element={<QuizPage />} />
+          <Route path="/clutch/:sessionId" element={<ClutchPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />

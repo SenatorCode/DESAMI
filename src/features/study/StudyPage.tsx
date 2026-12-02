@@ -8,6 +8,8 @@ import { StudyModuleView } from './components/StudyModuleView'
 import { describeStudyLoadError } from './loadError'
 import { useStudyRuntimeStore } from '@/store/study'
 import { useQueryClient } from '@tanstack/react-query'
+import { isModuleCompleted } from './moduleStatus'
+import type { ModuleStatus } from './types'
 
 function formatCountdown(ms: number) {
   const total = Math.max(0, Math.ceil(ms / 1000))
@@ -31,7 +33,8 @@ export function StudyPage() {
   const { sessionId } = useParams<{ sessionId: string }>()
   const { data, isLoading, isError, error, refetch } = useStudyData(sessionId!)
   const queryClient = useQueryClient()
-  const [moduleIndex, setModuleIndex] = useState(0)
+  // null = "not chosen yet": resume at the first module the backend says isn't completed.
+  const [moduleIndex, setModuleIndex] = useState<number | null>(null)
   const [completedIds, setCompletedIds] = useState<Set<number>>(new Set())
   const hearts = useStudyRuntimeStore((s) => s.hearts)
   const maxHearts = useStudyRuntimeStore((s) => s.maxHearts)
@@ -56,11 +59,14 @@ export function StudyPage() {
     )
   }
 
-  const currentModule = data.modules[moduleIndex]
-  const isLastModule = moduleIndex === data.modules.length - 1
+  const firstOpenIndex = data.modules.findIndex((m) => !isModuleCompleted(m))
+  const activeIndex = moduleIndex ?? (firstOpenIndex === -1 ? 0 : firstOpenIndex)
+  const currentModule = data.modules[activeIndex]
+  const isLastModule = activeIndex === data.modules.length - 1
   const outOfHearts = hearts <= 0
   const totalModules = data.modules.length
-  const isModuleDone = (m: { id: number; status?: string }) => completedIds.has(m.id) || m.status === 'completed'
+  const isModuleDone = (m: { id: number; module_status?: ModuleStatus }) =>
+    completedIds.has(m.id) || isModuleCompleted(m)
   const completedCount = data.modules.filter(isModuleDone).length
   const progressPercent = totalModules > 0 ? Math.round((completedCount / totalModules) * 100) : 0
 
@@ -70,7 +76,9 @@ export function StudyPage() {
     queryClient.invalidateQueries({ queryKey: ['study-data', sessionId] })
     queryClient.invalidateQueries({ queryKey: ['sessions'] })
     queryClient.invalidateQueries({ queryKey: ['user-profile'] })
-    if (!isLastModule) setModuleIndex((i) => i + 1)
+    // Always pin the index. Otherwise the refetch below changes `firstOpenIndex` and would
+    // yank the user off the "Module complete!" screen (e.g. back to module 1 after the last one).
+    setModuleIndex(isLastModule ? activeIndex : activeIndex + 1)
   }
 
   return (

@@ -40,18 +40,17 @@ export interface StudyChunk {
   text: string
 }
 
+// v2.8: written `not_completed` (with an underscore) everywhere in the docs.
+export type ModuleStatus = 'not_completed' | 'in_progress' | 'completed'
+
 // v2.6: StudyQuestion belongs to a module, so `quiz` is a sibling of `chunks`.
 export interface StudyModule {
   id: number
   title: string
   chunks: StudyChunk[]
   quiz?: StudyQuizQuestion[]
-  /**
-   * In the StudyModules table (v2.8) but NOT yet returned by Endpoint 7. If the
-   * backend adds it, completed modules persist across visits; until then the
-   * progress bar relies on modules completed in the current visit.
-   */
-  status?: 'not completed' | 'in_progress' | 'completed'
+  /** v2.8 Endpoint 7. Optional only so older responses and mocks still type-check. */
+  module_status?: ModuleStatus
 }
 export interface StudyData {
   session_id: string

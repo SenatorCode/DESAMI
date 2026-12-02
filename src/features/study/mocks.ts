@@ -62,6 +62,7 @@ export async function mockGetStudyData(sessionId: string): Promise<StudyData> {
       {
         id: 1,
         title: 'Introduction to Biology',
+        module_status: 'completed', // flip to 'not_completed' to test starting from module 1
         chunks: [
           {
             id: 1,
@@ -93,6 +94,7 @@ export async function mockGetStudyData(sessionId: string): Promise<StudyData> {
       {
         id: 2,
         title: 'Cell as Unit of Life',
+        module_status: 'not_completed',
         chunks: [
           {
             id: 1,

@@ -4,7 +4,7 @@ import { useMutation } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { UploadCloud, X, FileText, Layers, Brain, Sparkles, Loader2 } from 'lucide-react'
 import { createSession } from '../api'
-import { studyUploadSchema, ALLOWED_MIME_TYPES } from '../schema'
+import { studyUploadSchema, UPLOAD_ACCEPT } from '../schema'
 import { extractErrorMessage } from '@/lib/axios'
 
 const NEXT_STEPS = [
@@ -82,13 +82,13 @@ export function SessionUpload({ onSessionCreated }: SessionUploadProps) {
           </div>
           <div>
             <p className="font-medium">Drop your notes here, or tap to browse</p>
-            <p className="mt-1 text-sm text-muted-foreground">PDF, DOCX, or images — up to 50MB each</p>
+            <p className="mt-1 text-sm text-muted-foreground">PDF, DOCX, PPTX, or images — up to 50MB each</p>
           </div>
           <input
             id="study-upload"
             type="file"
             multiple
-            accept={ALLOWED_MIME_TYPES.join(',')}
+            accept={UPLOAD_ACCEPT}
             className="hidden"
             onChange={(e) => handleFiles(e.target.files)}
           />
