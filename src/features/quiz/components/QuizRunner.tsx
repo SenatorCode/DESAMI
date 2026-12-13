@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { CheckCircle2, XCircle } from 'lucide-react'
 import { parseApiError } from '@/lib/apiError'
+import { leagueKeys } from '@/features/leaderboard/hooks/useLeague'
 import { saveQuizProgress } from '../api'
 import type { QuizQuestion } from '../types'
 import { countCorrect, isCorrectOption, pickedOption } from '../utils'
@@ -32,6 +33,7 @@ export function QuizRunner({ sessionId, questions, onNewQuiz, isStartingNew }: Q
       saveQuizProgress(sessionId, { correct_count: correct, total_questions: total }),
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['user-profile'] })
+      queryClient.invalidateQueries({ queryKey: leagueKeys.all }) // weekly XP / rank may have moved
       if (res.xp_gained > 0) toast.success(`+${res.xp_gained} XP`)
       res.new_achievements.forEach((a) => toast.success(`Achievement unlocked: ${a.title}`))
     },

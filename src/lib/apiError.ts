@@ -38,6 +38,10 @@ export const ErrorCode = {
 
   // Clutch
   CLUTCH_GENERATION_FAILED: 'CLUTCH_GENERATION_FAILED',
+
+  // Leagues
+  LEAGUE_NOT_ASSIGNED: 'LEAGUE_NOT_ASSIGNED',
+  LEAGUE_GROUP_NOT_FOUND: 'LEAGUE_GROUP_NOT_FOUND',
 } as const
 
 export class MalformedResponseError extends Error {

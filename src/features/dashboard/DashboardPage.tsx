@@ -5,6 +5,7 @@ import { PageError, PageLoader } from '@/components/common/PageState'
 import { useUserProfile } from '@/features/profile/hooks/useUserProfile'
 import { StatTile } from './components/StatTile'
 import { RecentSessionCard } from './components/RecentSessionCard'
+import { LeagueSummaryCard } from '@/features/leaderboard/components/LeagueSummaryCard'
 import { deriveLevel, placeholderDailyTargetMinutes, placeholderAiInsight } from '@/lib/placeholderContent'
 
 function greeting() {
@@ -125,13 +126,17 @@ export function DashboardPage() {
             </button>
           </div>
 
-          {/* ⚠️ Entirely placeholder — no AI-insight endpoint exists yet */}
-          <div className="h-fit rounded-2xl border border-border bg-background p-5">
-            <div className="mb-2 flex items-center gap-2">
-              <Sparkles size={16} className="text-primary" />
-              <span className="text-sm font-semibold">DESAMI AI Insights</span>
+          <div className="flex h-fit flex-col gap-4">
+            <LeagueSummaryCard />
+
+            {/* ⚠️ Entirely placeholder — no AI-insight endpoint exists yet */}
+            <div className="rounded-2xl border border-border bg-background p-5">
+              <div className="mb-2 flex items-center gap-2">
+                <Sparkles size={16} className="text-primary" />
+                <span className="text-sm font-semibold">DESAMI AI Insights</span>
+              </div>
+              <p className="text-sm text-muted-foreground">{placeholderAiInsight()}</p>
             </div>
-            <p className="text-sm text-muted-foreground">{placeholderAiInsight()}</p>
           </div>
         </div>
       </div>

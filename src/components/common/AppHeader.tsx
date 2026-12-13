@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Flame, Home, Layers, LogOut } from 'lucide-react'
+import { Flame, Home, Layers, LogOut, Trophy } from 'lucide-react'
 import logoBlue from '@/assets/desamiBlue.png'
 import { useAuthStore } from '@/store/auth'
 import { useUserProfile } from '@/features/profile/hooks/useUserProfile'
 import { useLogout } from '@/features/auth/useLogout'
 import { ThemeToggle } from './ThemeToggle'
 
-// Only routes that exist. Leaderboard (endpoints 15/16) and Resources get added
-// here when their pages are built — dead links previously led to a blank screen.
+// Only routes that exist. Resources gets added here when its page is built —
+// dead links previously led to a blank screen.
 const NAV_LINKS = [
   { label: 'Home', to: '/dashboard', icon: Home },
   { label: 'Sessions', to: '/sessions', icon: Layers },
+  { label: 'Leaderboard', to: '/leaderboard', icon: Trophy },
 ]
 
 export function AppHeader() {
