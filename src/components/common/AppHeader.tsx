@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Flame, Home, Layers, LogOut, Trophy } from 'lucide-react'
+import { Award, Flame, Home, Layers, LogOut, Trophy } from 'lucide-react'
 import logoBlue from '@/assets/desamiBlue.png'
 import { useAuthStore } from '@/store/auth'
 import { useUserProfile } from '@/features/profile/hooks/useUserProfile'
@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: 'Home', to: '/dashboard', icon: Home },
   { label: 'Sessions', to: '/sessions', icon: Layers },
   { label: 'Leaderboard', to: '/leaderboard', icon: Trophy },
+  { label: 'Achievements', to: '/achievements', icon: Award },
 ]
 
 export function AppHeader() {

@@ -79,11 +79,13 @@ export interface SaveProgressPayload {
   total_correct_score: number
 }
 
+/** `new_achievements` entry from Endpoints 8 and 12. `xp_gained` in the same response already includes `xp_reward`. */
 export interface Achievement {
   id: string
   title: string
   description: string
   icon: string
+  xp_reward: number
 }
 
 export interface SaveProgressResponse {

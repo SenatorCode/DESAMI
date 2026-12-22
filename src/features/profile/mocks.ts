@@ -21,7 +21,11 @@ export async function mockGetUserProfile(): Promise<UserProfile> {
       { session_id: 'mock-completed-3', session_name: 'Macroeconomics', progress: 45 },
     ],
     achievements: [
-      { id: 'FIRST_LESSON', title: 'First Timer', description: 'Completed your first desami lesson', icon: '' },
+      // Newest first, like the real endpoint.
+      { id: 'CLUTCH_1', title: 'Crunch Time', description: 'Generate your first Clutch pack', icon: '' },
+      { id: 'QUIZZES_10', title: 'Quiz Regular', description: 'Complete 10 quizzes', icon: '' },
+      { id: 'MODULES_10', title: 'Warming Up', description: 'Complete 10 modules', icon: '' },
+      { id: 'FIRST_LESSON', title: 'First Timer', description: 'Complete your first module', icon: '' },
     ],
   }
 }

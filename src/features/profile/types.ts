@@ -5,6 +5,7 @@ export interface RecentSessionSummary {
   progress: number
 }
 
+/** Endpoint 3 `achievements`: unlocked only, newest first. */
 export interface ProfileAchievement {
   id: string
   title: string

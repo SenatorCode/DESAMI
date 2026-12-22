@@ -25,6 +25,9 @@ const QuizPage = lazy(() => import('@/features/quiz/QuizPage').then((m) => ({ de
 const LeaderboardPage = lazy(() =>
   import('@/features/leaderboard/LeaderboardPage').then((m) => ({ default: m.LeaderboardPage }))
 )
+const AchievementsPage = lazy(() =>
+  import('@/features/achievements/AchievementsPage').then((m) => ({ default: m.AchievementsPage }))
+)
 const ClutchPage = lazy(() => import('@/features/clutch/ClutchPage').then((m) => ({ default: m.ClutchPage })))
 
 export function AppRoutes() {
@@ -48,6 +51,7 @@ export function AppRoutes() {
             <Route path="/study/upload" element={<StudyUploadPage />} />
             <Route path="/session/:sessionId" element={<SessionHubPage />} />
             <Route path="/leaderboard" element={<LeaderboardPage />} />
+            <Route path="/achievements" element={<AchievementsPage />} />
           </Route>
           <Route path="/quiz/:sessionId" element={<QuizPage />} />
           <Route path="/clutch/:sessionId" element={<ClutchPage />} />

@@ -59,7 +59,7 @@ export async function mockSaveQuizProgress(sessionId: string, payload: SaveQuizP
     score,
     xp_gained: firstTime ? payload.correct_count * 25 : 0,
     new_achievements: score > 80
-      ? [{ id: 'QUIZ_MASTER', title: 'Quiz Master', description: 'Scored over 80% in a quiz', icon: '' }]
+      ? [{ id: 'QUIZ_MASTER', title: 'Quiz Master', description: 'Scored over 80% in a quiz', icon: '', xp_reward: 100 }]
       : [],
   }
 }
