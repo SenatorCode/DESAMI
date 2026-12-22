@@ -152,6 +152,7 @@ export async function mockSaveProgress(): Promise<SaveProgressResponse> {
         title: 'First Timer',
         description: 'Completed your first desami lesson',
         icon: '',
+        xp_reward: 50,
       },
     ],
   }

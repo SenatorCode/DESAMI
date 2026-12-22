@@ -11,6 +11,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { isModuleCompleted } from './moduleStatus'
 import type { ModuleStatus } from './types'
 import { leagueKeys } from '@/features/leaderboard/hooks/useLeague'
+import { achievementKeys } from '@/features/achievements/hooks/useAchievements'
 
 function formatCountdown(ms: number) {
   const total = Math.max(0, Math.ceil(ms / 1000))
@@ -78,6 +79,7 @@ export function StudyPage() {
     queryClient.invalidateQueries({ queryKey: ['sessions'] })
     queryClient.invalidateQueries({ queryKey: ['user-profile'] })
     queryClient.invalidateQueries({ queryKey: leagueKeys.all }) // weekly XP / rank may have moved
+    queryClient.invalidateQueries({ queryKey: achievementKeys.all }) // progress moved, or something unlocked
     // Always pin the index. Otherwise the refetch below changes `firstOpenIndex` and would
     // yank the user off the "Module complete!" screen (e.g. back to module 1 after the last one).
     setModuleIndex(isLastModule ? activeIndex : activeIndex + 1)

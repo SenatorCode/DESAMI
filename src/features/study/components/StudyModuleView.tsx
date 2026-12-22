@@ -5,6 +5,7 @@ import { toast } from 'sonner'
 import { CheckCircle2 } from 'lucide-react'
 import { StudyChunkView } from './StudyChunkView'
 import { CheckInQuestion } from './CheckInQuestion'
+import { notifyNewAchievements } from '@/features/achievements/notify'
 import { saveStudyProgress } from '../api'
 import { extractErrorMessage } from '@/lib/axios'
 import type { StudyModule } from '../types'
@@ -38,7 +39,7 @@ export function StudyModuleView({ sessionId, module, onModuleComplete }: StudyMo
     onSuccess: (data) => {
       setCompleted(true)
       toast.success(`+${data.xp_gained} XP earned!`)
-      data.new_achievements.forEach((a) => toast(`🏆 Unlocked: ${a.title}`, { description: a.description }))
+      notifyNewAchievements(data.new_achievements)
       onModuleComplete()
     },
     onError: (err) => toast.error(extractErrorMessage(err)),

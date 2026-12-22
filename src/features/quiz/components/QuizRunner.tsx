@@ -4,6 +4,8 @@ import { toast } from 'sonner'
 import { CheckCircle2, XCircle } from 'lucide-react'
 import { parseApiError } from '@/lib/apiError'
 import { leagueKeys } from '@/features/leaderboard/hooks/useLeague'
+import { achievementKeys } from '@/features/achievements/hooks/useAchievements'
+import { notifyNewAchievements } from '@/features/achievements/notify'
 import { saveQuizProgress } from '../api'
 import type { QuizQuestion } from '../types'
 import { countCorrect, isCorrectOption, pickedOption } from '../utils'
@@ -34,8 +36,9 @@ export function QuizRunner({ sessionId, questions, onNewQuiz, isStartingNew }: Q
     onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['user-profile'] })
       queryClient.invalidateQueries({ queryKey: leagueKeys.all }) // weekly XP / rank may have moved
+      queryClient.invalidateQueries({ queryKey: achievementKeys.all }) // progress moved, or something unlocked
       if (res.xp_gained > 0) toast.success(`+${res.xp_gained} XP`)
-      res.new_achievements.forEach((a) => toast.success(`Achievement unlocked: ${a.title}`))
+      notifyNewAchievements(res.new_achievements)
     },
     onError: (err) => toast.error(parseApiError(err).message),
   })
